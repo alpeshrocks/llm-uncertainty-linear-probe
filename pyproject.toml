@@ -1,0 +1,62 @@
+[project]
+name = "idk-probe"
+version = "0.1.0"
+description = "Tests whether a linear probe on a small model's hidden states can tell, before the model answers, that the answer will be wrong."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Alpesh Shinde" }]
+dependencies = [
+    "numpy>=2.0",
+    "scikit-learn>=1.10",
+    "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx-lm>=0.24; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[project.scripts]
+idkprobe = "idkprobe.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8.3", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/idkprobe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "PT", "RUF", "N", "T20", "S"]
+ignore = ["S101", "S311", "N812", "N806", "N803"]  # S311: seeded RNGs build data, not secrets
+
+[tool.ruff.lint.per-file-ignores]
+"src/idkprobe/cli.py" = ["T20"]
+"src/idkprobe/questions/common.py" = ["E501"]
+"src/idkprobe/questions/arithmetic.py" = ["RUF001"]
+"src/idkprobe/methods.py" = ["S106"]
+"tests/*" = ["S105", "S106", "PT018", "RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "scipy.*", "mlx.*", "mlx_lm.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "mlx: needs Apple silicon, the mlx extra and the local Qwen weights",
+]

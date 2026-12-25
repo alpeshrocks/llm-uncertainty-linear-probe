@@ -1,0 +1,21 @@
+{
+  "sha256": "23f11a189d957e96f9d02a96a14feb024773ad511036c39c29c06dca5d2db787",
+  "questions": 1200,
+  "held_out_family": "homebrew",
+  "counts": {
+    "arithmetic/dev": 60,
+    "arithmetic/test": 90,
+    "arithmetic/train": 150,
+    "common/dev": 34,
+    "common/test": 50,
+    "common/train": 84,
+    "homebrew/transfer": 312,
+    "invented/dev": 25,
+    "invented/test": 35,
+    "invented/train": 60,
+    "stdlib/dev": 60,
+    "stdlib/test": 90,
+    "stdlib/train": 150
+  },
+  "python": "3.12.16"
+}

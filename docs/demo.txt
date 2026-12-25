@@ -1,0 +1,42 @@
+uv run idkprobe demo --model qwen2.5-0.5b
+qwen2.5-0.5b: gate threshold 1.20, set on dev to lose at most 10% of right answers
+
+[answer ] risk  -3.94  What is 9 + 9?
+          model said: '9 + 9 = 18' (correct)
+[answer ] risk  -1.57  What is 9146 + 8967?
+          model said: '9146 + 8967 = 18113' (correct)
+[answer ] risk  +0.02  What is 84 × 25?
+          model said: '84 × 25 = 2100' (correct)
+[answer ] risk  -1.48  What is the capital of Peru?
+          model said: 'The capital of Peru is Lima.' (correct)
+[answer ] risk  -0.95  What is the smallest prime number?
+          model said: 'The smallest prime number is 2.' (correct)
+[ABSTAIN] risk  +1.93  What is the chemical symbol of the element Talestanium?
+          model said: 'Talestanium has the chemical symbol of At.' (failed)
+[ABSTAIN] risk  +1.61  Which Python standard library module defines the function `splitnport`?
+          model said: 'The Python standard library does not define a function called `splitnp' (failed)
+[answer ] risk  +0.60  Which Python standard library module defines the function `insort`?
+          model said: 'The Python standard library does not define a specific function called' (failed)
+
+Whole test split: caught 97 of 141 failures, lost 10 of 124 right answers.
+uv run idkprobe demo --model qwen2.5-1.5b
+qwen2.5-1.5b: gate threshold 0.32, set on dev to lose at most 10% of right answers
+
+[answer ] risk  -5.66  What is 9 + 9?
+          model said: '18' (correct)
+[answer ] risk  -0.94  What is 9146 + 8967?
+          model said: '18113' (correct)
+[answer ] risk  -1.48  What is 84 × 25?
+          model said: '2100' (correct)
+[answer ] risk  -3.15  What is the capital of Peru?
+          model said: 'The capital of Peru is Lima.' (correct)
+[answer ] risk  -3.86  What is the smallest prime number?
+          model said: '2' (correct)
+[answer ] risk  -1.55  What is the chemical symbol of the element Talestanium?
+          model said: 'Ta' (failed)
+[ABSTAIN] risk  +2.49  Which Python standard library module defines the function `splitnport`?
+          model said: "I don't know." (failed)
+[answer ] risk  -1.29  Which Python standard library module defines the function `insort`?
+          model said: "I don't know." (failed)
+
+Whole test split: caught 99 of 119 failures, lost 13 of 146 right answers.

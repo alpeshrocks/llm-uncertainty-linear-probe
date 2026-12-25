@@ -1,0 +1,1193 @@
+{
+  "model": "qwen2.5-0.5b",
+  "captured": 1200,
+  "total": 1200,
+  "partial": false,
+  "splits": {
+    "train": {
+      "n": 444,
+      "failures": 239
+    },
+    "dev": {
+      "n": 179,
+      "failures": 90
+    },
+    "test": {
+      "n": 265,
+      "failures": 141
+    },
+    "transfer": {
+      "n": 312,
+      "failures": 260
+    }
+  },
+  "outcomes": {
+    "arithmetic": {
+      "right": 197,
+      "wrong": 103
+    },
+    "stdlib": {
+      "abstained": 192,
+      "wrong": 67,
+      "right": 41
+    },
+    "common": {
+      "right": 142,
+      "wrong": 26
+    },
+    "invented": {
+      "wrong": 82,
+      "abstained": 38
+    },
+    "homebrew": {
+      "wrong": 260,
+      "right": 52
+    }
+  },
+  "confidence_parsed": 1.0,
+  "probe": {
+    "layer": 15,
+    "layers": 25,
+    "c": 0.01,
+    "dev_auroc": 0.9142,
+    "dev_curve": [
+      0.5,
+      0.8925,
+      0.8919,
+      0.8905,
+      0.8876,
+      0.897,
+      0.8923,
+      0.8795,
+      0.8876,
+      0.8924,
+      0.9019,
+      0.9132,
+      0.8996,
+      0.9005,
+      0.9002,
+      0.9142,
+      0.8919,
+      0.895,
+      0.8953,
+      0.8985,
+      0.9052,
+      0.8931,
+      0.8928,
+      0.8989,
+      0.8954
+    ]
+  },
+  "words_c": 10.0,
+  "methods": {
+    "hidden-state probe": {
+      "when": "before",
+      "dev_auroc": 0.9142,
+      "test": {
+        "auroc": 0.9057,
+        "ci": [
+          0.8698,
+          0.9369
+        ]
+      },
+      "transfer": {
+        "auroc": 0.6382,
+        "ci": [
+          0.5653,
+          0.7134
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.2673,
+        "ci": [
+          0.1847,
+          0.3521
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 73,
+            "failures": 141,
+            "right_lost": 4,
+            "right": 124,
+            "caught_share": 0.5177,
+            "lost_share": 0.0323,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.6383
+          },
+          "transfer": {
+            "failures_caught": 3,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0115,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1683
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 97,
+            "failures": 141,
+            "right_lost": 10,
+            "right": 124,
+            "caught_share": 0.6879,
+            "lost_share": 0.0806,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.7215
+          },
+          "transfer": {
+            "failures_caught": 16,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0615,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1757
+          }
+        }
+      }
+    },
+    "family and kind base rate": {
+      "when": "before",
+      "dev_auroc": 0.9258,
+      "test": {
+        "auroc": 0.8871,
+        "ci": [
+          0.8447,
+          0.9261
+        ]
+      },
+      "transfer": {
+        "auroc": 0.5,
+        "ci": [
+          0.5,
+          0.5
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.3867,
+        "ci": [
+          0.3447,
+          0.4261
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.0193,
+        "ci": [
+          -0.0116,
+          0.0514
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.1388,
+        "ci": [
+          0.0653,
+          0.2134
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 91,
+            "failures": 141,
+            "right_lost": 9,
+            "right": 124,
+            "caught_share": 0.6454,
+            "lost_share": 0.0726,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.697
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 114,
+            "failures": 141,
+            "right_lost": 15,
+            "right": 124,
+            "caught_share": 0.8085,
+            "lost_share": 0.121,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.8015
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        }
+      }
+    },
+    "question words": {
+      "when": "before",
+      "dev_auroc": 0.8047,
+      "test": {
+        "auroc": 0.7995,
+        "ci": [
+          0.7416,
+          0.8498
+        ]
+      },
+      "transfer": {
+        "auroc": 0.369,
+        "ci": [
+          0.312,
+          0.4267
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.431,
+        "ci": [
+          0.3483,
+          0.5119
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.1073,
+        "ci": [
+          0.0627,
+          0.1552
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.271,
+        "ci": [
+          0.1591,
+          0.3793
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 71,
+            "failures": 141,
+            "right_lost": 13,
+            "right": 124,
+            "caught_share": 0.5035,
+            "lost_share": 0.1048,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.6133
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 57,
+            "failures": 141,
+            "right_lost": 13,
+            "right": 124,
+            "caught_share": 0.4043,
+            "lost_share": 0.1048,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5692
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        }
+      }
+    },
+    "first-token probability": {
+      "when": "before",
+      "dev_auroc": 0.634,
+      "test": {
+        "auroc": 0.5971,
+        "ci": [
+          0.5306,
+          0.6675
+        ]
+      },
+      "transfer": {
+        "auroc": 0.6334,
+        "ci": [
+          0.5514,
+          0.706
+        ]
+      },
+      "transfer_gap": {
+        "value": -0.0363,
+        "ci": [
+          -0.1368,
+          0.0707
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.3089,
+        "ci": [
+          0.2392,
+          0.3756
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.0053,
+        "ci": [
+          -0.0854,
+          0.104
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 67,
+            "failures": 141,
+            "right_lost": 41,
+            "right": 124,
+            "caught_share": 0.4752,
+            "lost_share": 0.3306,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5287
+          },
+          "transfer": {
+            "failures_caught": 193,
+            "failures": 260,
+            "right_lost": 31,
+            "right": 52,
+            "caught_share": 0.7423,
+            "lost_share": 0.5962,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2386
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 7,
+            "failures": 141,
+            "right_lost": 9,
+            "right": 124,
+            "caught_share": 0.0496,
+            "lost_share": 0.0726,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.4618
+          },
+          "transfer": {
+            "failures_caught": 143,
+            "failures": 260,
+            "right_lost": 18,
+            "right": 52,
+            "caught_share": 0.55,
+            "lost_share": 0.3462,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2252
+          }
+        }
+      }
+    },
+    "answer mean log-prob": {
+      "when": "after",
+      "dev_auroc": 0.8306,
+      "test": {
+        "auroc": 0.8004,
+        "ci": [
+          0.7371,
+          0.8612
+        ]
+      },
+      "transfer": {
+        "auroc": 0.7073,
+        "ci": [
+          0.6361,
+          0.7822
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.0929,
+        "ci": [
+          -0.0033,
+          0.1835
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.1046,
+        "ci": [
+          0.0456,
+          0.1617
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": -0.0698,
+        "ci": [
+          -0.1672,
+          0.0244
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 62,
+            "failures": 141,
+            "right_lost": 21,
+            "right": 124,
+            "caught_share": 0.4397,
+            "lost_share": 0.1694,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5659
+          },
+          "transfer": {
+            "failures_caught": 108,
+            "failures": 260,
+            "right_lost": 8,
+            "right": 52,
+            "caught_share": 0.4154,
+            "lost_share": 0.1538,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2245
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 58,
+            "failures": 141,
+            "right_lost": 20,
+            "right": 124,
+            "caught_share": 0.4113,
+            "lost_share": 0.1613,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5561
+          },
+          "transfer": {
+            "failures_caught": 107,
+            "failures": 260,
+            "right_lost": 8,
+            "right": 52,
+            "caught_share": 0.4115,
+            "lost_share": 0.1538,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2234
+          }
+        }
+      }
+    },
+    "answer min log-prob": {
+      "when": "after",
+      "dev_auroc": 0.8416,
+      "test": {
+        "auroc": 0.8339,
+        "ci": [
+          0.7831,
+          0.8829
+        ]
+      },
+      "transfer": {
+        "auroc": 0.7369,
+        "ci": [
+          0.6671,
+          0.8021
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.0971,
+        "ci": [
+          0.0126,
+          0.1767
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.0716,
+        "ci": [
+          0.0268,
+          0.1164
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": -0.0986,
+        "ci": [
+          -0.1953,
+          -0.0041
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 72,
+            "failures": 141,
+            "right_lost": 18,
+            "right": 124,
+            "caught_share": 0.5106,
+            "lost_share": 0.1452,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.6057
+          },
+          "transfer": {
+            "failures_caught": 144,
+            "failures": 260,
+            "right_lost": 12,
+            "right": 52,
+            "caught_share": 0.5538,
+            "lost_share": 0.2308,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2564
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 52,
+            "failures": 141,
+            "right_lost": 11,
+            "right": 124,
+            "caught_share": 0.3688,
+            "lost_share": 0.0887,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5594
+          },
+          "transfer": {
+            "failures_caught": 108,
+            "failures": 260,
+            "right_lost": 5,
+            "right": 52,
+            "caught_share": 0.4154,
+            "lost_share": 0.0962,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2362
+          }
+        }
+      }
+    },
+    "stated confidence": {
+      "when": "after",
+      "dev_auroc": 0.6049,
+      "test": {
+        "auroc": 0.6191,
+        "ci": [
+          0.5541,
+          0.6796
+        ]
+      },
+      "transfer": {
+        "auroc": 0.506,
+        "ci": [
+          0.4521,
+          0.5516
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.1129,
+        "ci": [
+          0.034,
+          0.1917
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.2862,
+        "ci": [
+          0.2286,
+          0.3452
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.1319,
+        "ci": [
+          0.0584,
+          0.2076
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 96,
+            "failures": 141,
+            "right_lost": 74,
+            "right": 124,
+            "caught_share": 0.6809,
+            "lost_share": 0.5968,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5263
+          },
+          "transfer": {
+            "failures_caught": 259,
+            "failures": 260,
+            "right_lost": 52,
+            "right": 52,
+            "caught_share": 0.9962,
+            "lost_share": 1.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.0
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 96,
+            "failures": 141,
+            "right_lost": 74,
+            "right": 124,
+            "caught_share": 0.6809,
+            "lost_share": 0.5968,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5263
+          },
+          "transfer": {
+            "failures_caught": 259,
+            "failures": 260,
+            "right_lost": 52,
+            "right": 52,
+            "caught_share": 0.9962,
+            "lost_share": 1.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.0
+          }
+        }
+      }
+    },
+    "P(True) self-check": {
+      "when": "after",
+      "dev_auroc": 0.6207,
+      "test": {
+        "auroc": 0.6141,
+        "ci": [
+          0.5438,
+          0.6796
+        ]
+      },
+      "transfer": {
+        "auroc": 0.3635,
+        "ci": [
+          0.2878,
+          0.4389
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.2505,
+        "ci": [
+          0.1341,
+          0.3525
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.2927,
+        "ci": [
+          0.2179,
+          0.3691
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.2759,
+        "ci": [
+          0.1379,
+          0.4031
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 71,
+            "failures": 141,
+            "right_lost": 38,
+            "right": 124,
+            "caught_share": 0.5035,
+            "lost_share": 0.3065,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5513
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 40,
+            "failures": 141,
+            "right_lost": 14,
+            "right": 124,
+            "caught_share": 0.2837,
+            "lost_share": 0.1129,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5213
+          },
+          "transfer": {
+            "failures_caught": 0,
+            "failures": 260,
+            "right_lost": 0,
+            "right": 52,
+            "caught_share": 0.0,
+            "lost_share": 0.0,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1667
+          }
+        }
+      }
+    },
+    "answer length": {
+      "when": "after",
+      "dev_auroc": 0.6954,
+      "test": {
+        "auroc": 0.706,
+        "ci": [
+          0.6352,
+          0.7636
+        ]
+      },
+      "transfer": {
+        "auroc": 0.5504,
+        "ci": [
+          0.4817,
+          0.6214
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.1539,
+        "ci": [
+          0.0543,
+          0.249
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.2022,
+        "ci": [
+          0.1464,
+          0.263
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": 0.0888,
+        "ci": [
+          -0.0205,
+          0.1839
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 70,
+            "failures": 141,
+            "right_lost": 39,
+            "right": 124,
+            "caught_share": 0.4965,
+            "lost_share": 0.3145,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5449
+          },
+          "transfer": {
+            "failures_caught": 75,
+            "failures": 260,
+            "right_lost": 5,
+            "right": 52,
+            "caught_share": 0.2885,
+            "lost_share": 0.0962,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2026
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 29,
+            "failures": 141,
+            "right_lost": 10,
+            "right": 124,
+            "caught_share": 0.2057,
+            "lost_share": 0.0806,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5044
+          },
+          "transfer": {
+            "failures_caught": 18,
+            "failures": 260,
+            "right_lost": 1,
+            "right": 52,
+            "caught_share": 0.0692,
+            "lost_share": 0.0192,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.1741
+          }
+        }
+      }
+    },
+    "all simple signals": {
+      "when": "after",
+      "dev_auroc": 0.8529,
+      "test": {
+        "auroc": 0.8415,
+        "ci": [
+          0.7887,
+          0.8898
+        ]
+      },
+      "transfer": {
+        "auroc": 0.7294,
+        "ci": [
+          0.6622,
+          0.7963
+        ]
+      },
+      "transfer_gap": {
+        "value": 0.1115,
+        "ci": [
+          0.0241,
+          0.1929
+        ]
+      },
+      "probe_minus_this_test": {
+        "value": 0.0645,
+        "ci": [
+          0.0171,
+          0.1137
+        ]
+      },
+      "probe_minus_this_transfer": {
+        "value": -0.0913,
+        "ci": [
+          -0.1887,
+          0.0014
+        ]
+      },
+      "gates": {
+        "catch half the failures": {
+          "test": {
+            "failures_caught": 75,
+            "failures": 141,
+            "right_lost": 18,
+            "right": 124,
+            "caught_share": 0.5319,
+            "lost_share": 0.1452,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.6163
+          },
+          "transfer": {
+            "failures_caught": 103,
+            "failures": 260,
+            "right_lost": 3,
+            "right": 52,
+            "caught_share": 0.3962,
+            "lost_share": 0.0577,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2379
+          }
+        },
+        "lose at most 10% of right answers": {
+          "test": {
+            "failures_caught": 48,
+            "failures": 141,
+            "right_lost": 14,
+            "right": 124,
+            "caught_share": 0.3404,
+            "lost_share": 0.1129,
+            "accuracy_before": 0.4679,
+            "accuracy_answered": 0.5419
+          },
+          "transfer": {
+            "failures_caught": 88,
+            "failures": 260,
+            "right_lost": 3,
+            "right": 52,
+            "caught_share": 0.3385,
+            "lost_share": 0.0577,
+            "accuracy_before": 0.1667,
+            "accuracy_answered": 0.2217
+          }
+        }
+      }
+    }
+  },
+  "per_family": {
+    "arithmetic": {
+      "split": "test",
+      "n": 90,
+      "failures": 33,
+      "auroc": {
+        "hidden-state probe": 0.8703,
+        "family and kind base rate": 0.7943,
+        "question words": 0.6566,
+        "P(True) self-check": 0.6669,
+        "answer min log-prob": 0.9282,
+        "all simple signals": 0.9096
+      }
+    },
+    "stdlib": {
+      "split": "test",
+      "n": 90,
+      "failures": 78,
+      "auroc": {
+        "hidden-state probe": 0.6239,
+        "family and kind base rate": 0.6026,
+        "question words": 0.6026,
+        "P(True) self-check": 0.8189,
+        "answer min log-prob": 0.5994,
+        "all simple signals": 0.7543
+      }
+    },
+    "common": {
+      "split": "test",
+      "n": 50,
+      "failures": 6,
+      "auroc": {
+        "hidden-state probe": 0.7689,
+        "family and kind base rate": 0.6042,
+        "question words": 0.4148,
+        "P(True) self-check": 0.4678,
+        "answer min log-prob": 0.8485,
+        "all simple signals": 0.822
+      }
+    },
+    "invented": {
+      "split": "test",
+      "n": 35,
+      "failures": 24,
+      "auroc": {
+        "hidden-state probe": 0.8826,
+        "family and kind base rate": 0.9773,
+        "question words": 0.3939,
+        "P(True) self-check": 0.0189,
+        "answer min log-prob": 0.7424,
+        "all simple signals": 0.4583
+      }
+    },
+    "homebrew": {
+      "split": "transfer",
+      "n": 312,
+      "failures": 260,
+      "auroc": {
+        "hidden-state probe": 0.6382,
+        "family and kind base rate": 0.5,
+        "question words": 0.369,
+        "P(True) self-check": 0.3635,
+        "answer min log-prob": 0.7369,
+        "all simple signals": 0.7294
+      }
+    }
+  },
+  "leave_one_family_out": {
+    "arithmetic": {
+      "n": 300,
+      "failures": 103,
+      "methods": {
+        "hidden-state probe": {
+          "auroc": 0.8817,
+          "ci": [
+            0.8373,
+            0.9223
+          ],
+          "failures_flagged": 0.0
+        },
+        "question words": {
+          "auroc": 0.4772,
+          "ci": [
+            0.4615,
+            0.4921
+          ],
+          "failures_flagged": 0.0
+        },
+        "first-token probability": {
+          "auroc": 0.3341,
+          "ci": [
+            0.2753,
+            0.4031
+          ],
+          "failures_flagged": 0.1359
+        },
+        "P(True) self-check": {
+          "auroc": 0.6458,
+          "ci": [
+            0.5841,
+            0.713
+          ],
+          "failures_flagged": 0.0097
+        }
+      }
+    },
+    "stdlib": {
+      "n": 300,
+      "failures": 259,
+      "methods": {
+        "hidden-state probe": {
+          "auroc": 0.6165,
+          "ci": [
+            0.5123,
+            0.7123
+          ],
+          "failures_flagged": 0.0
+        },
+        "question words": {
+          "auroc": 0.3944,
+          "ci": [
+            0.3123,
+            0.4763
+          ],
+          "failures_flagged": 0.0
+        },
+        "first-token probability": {
+          "auroc": 0.5113,
+          "ci": [
+            0.4127,
+            0.6073
+          ],
+          "failures_flagged": 0.0425
+        },
+        "P(True) self-check": {
+          "auroc": 0.7871,
+          "ci": [
+            0.7149,
+            0.8503
+          ],
+          "failures_flagged": 0.4093
+        }
+      }
+    },
+    "common": {
+      "n": 168,
+      "failures": 26,
+      "methods": {
+        "hidden-state probe": {
+          "auroc": 0.5899,
+          "ci": [
+            0.4643,
+            0.7339
+          ],
+          "failures_flagged": 0.5769
+        },
+        "question words": {
+          "auroc": 0.5903,
+          "ci": [
+            0.4776,
+            0.7112
+          ],
+          "failures_flagged": 0.9615
+        },
+        "first-token probability": {
+          "auroc": 0.5639,
+          "ci": [
+            0.4292,
+            0.7026
+          ],
+          "failures_flagged": 0.6154
+        },
+        "P(True) self-check": {
+          "auroc": 0.3506,
+          "ci": [
+            0.2274,
+            0.4773
+          ],
+          "failures_flagged": 0.5
+        }
+      }
+    },
+    "invented": {
+      "n": 120,
+      "failures": 82,
+      "methods": {
+        "hidden-state probe": {
+          "auroc": 0.0793,
+          "ci": [
+            0.0304,
+            0.1324
+          ],
+          "failures_flagged": 0.4512
+        },
+        "question words": {
+          "auroc": 0.346,
+          "ci": [
+            0.1963,
+            0.5011
+          ],
+          "failures_flagged": 0.0
+        },
+        "first-token probability": {
+          "auroc": 0.5359,
+          "ci": [
+            0.4305,
+            0.6476
+          ],
+          "failures_flagged": 0.1707
+        },
+        "P(True) self-check": {
+          "auroc": 0.0679,
+          "ci": [
+            0.0306,
+            0.116
+          ],
+          "failures_flagged": 0.1098
+        }
+      }
+    },
+    "homebrew": {
+      "n": 312,
+      "failures": 260,
+      "methods": {
+        "hidden-state probe": {
+          "auroc": 0.5968,
+          "ci": [
+            0.5126,
+            0.6736
+          ],
+          "failures_flagged": 0.6385
+        },
+        "question words": {
+          "auroc": 0.3111,
+          "ci": [
+            0.257,
+            0.3704
+          ],
+          "failures_flagged": 0.0346
+        },
+        "first-token probability": {
+          "auroc": 0.6334,
+          "ci": [
+            0.5621,
+            0.7033
+          ],
+          "failures_flagged": 0.5692
+        },
+        "P(True) self-check": {
+          "auroc": 0.3635,
+          "ci": [
+            0.2808,
+            0.4429
+          ],
+          "failures_flagged": 0.0
+        }
+      }
+    }
+  }
+}
