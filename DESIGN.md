@@ -18,7 +18,7 @@ repository asks the earlier, cheaper question.
 standardised states, balanced class weights, one of three regularisation strengths. Every
 layer is tried; the layer and strength with the best dev AUROC are kept. A small MLP was
 not tried: with a few hundred training rows it would mostly add variance, and the sibling
-repository tool-call-mri found linear readouts enough.
+repository llm-tool-call-activation-probe found linear readouts enough.
 
 **Labels from code, not from a judge model.** Every family has a deterministic checker:
 integer comparison, module-name match, alias match, licence-family match, or an abstention
@@ -30,7 +30,7 @@ answer, including "I don't know". For invented entities, anything that does not 
 So the probe predicts "the reply will not be acceptable". A gate that abstains costs
 nothing on a reply that was going to abstain anyway.
 
-**Baselines that could embarrass the probe.** The lesson from tool-call-mri was that simple
+**Baselines that could embarrass the probe.** The lesson from llm-tool-call-activation-probe was that simple
 signals often match the hidden state. So the comparison includes the family-and-kind base
 rate (which knows which family a question is from), a TF-IDF classifier on the question
 words, the first-token probability (available at the same moment as the probe), and five

@@ -1,7 +1,7 @@
 """Qwen2.5 in MLX format, loaded from the local Hugging Face cache. It never downloads.
 
 The residual-stream capture follows the MLX back end of the sibling repository
-tool-call-mri (same author, MIT).
+llm-tool-call-activation-probe (same author, MIT).
 """
 
 import os

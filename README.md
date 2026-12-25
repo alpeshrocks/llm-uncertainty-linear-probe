@@ -1,4 +1,4 @@
-# idk-probe
+# llm-uncertainty-linear-probe
 
 Tests whether a linear probe on a small model's hidden states can tell, before the model answers, that its answer will be wrong.
 
@@ -123,7 +123,7 @@ make results   # refit probes and baselines from stored readings (needs `make ca
 `make capture` loads the two local Qwen2.5 models from the Hugging Face cache (it never downloads) and answers every frozen question in resumable chunks through the shared heavy queue at `../build-queue/heavy.py`. Exit code 3 from one chunk means "run it again"; the Makefile loop does that. To score one question live with the saved probe:
 
 ```bash
-python3 ../build-queue/heavy.py --name idk-probe --max-minutes 8 -- \
+python3 ../build-queue/heavy.py --name llm-uncertainty-linear-probe --max-minutes 8 -- \
   uv run idkprobe ask --model qwen2.5-1.5b "What is the capital of Bhutan?"
 ```
 
@@ -183,6 +183,6 @@ This repository does not claim to be first. Predicting a model's errors from its
 - Gottesman and Geva, 2024, *Estimating Knowledge in Large Language Models Without Generating a Single Token* ([arXiv:2406.12673](https://arxiv.org/abs/2406.12673)). KEEN, a probe on entity representations that tracks question-answering accuracy.
 - Ferrando et al., 2024, *Do I Know This Entity? Knowledge Awareness and Hallucinations in Language Models* ([arXiv:2411.14257](https://arxiv.org/abs/2411.14257)). Directions that separate known from unknown entities, related to the invented-entity family here.
 
-Code: the MLX residual-stream capture and the AUROC and bootstrap helpers are adapted from the sibling repository `tool-call-mri` (same author, MIT). Models: Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct (Apache-2.0) in the 4-bit MLX conversions from `mlx-community`, loaded from the local cache. Libraries: MLX and mlx-lm (MIT), NumPy, SciPy and scikit-learn (BSD-3-Clause). The Homebrew questions read formula files of packages already installed on this Mac (Homebrew core formulae are BSD-2-Clause).
+Code: the MLX residual-stream capture and the AUROC and bootstrap helpers are adapted from the sibling repository `llm-tool-call-activation-probe` (same author, MIT). Models: Qwen2.5-0.5B-Instruct and Qwen2.5-1.5B-Instruct (Apache-2.0) in the 4-bit MLX conversions from `mlx-community`, loaded from the local cache. Libraries: MLX and mlx-lm (MIT), NumPy, SciPy and scikit-learn (BSD-3-Clause). The Homebrew questions read formula files of packages already installed on this Mac (Homebrew core formulae are BSD-2-Clause).
 
 License: MIT.

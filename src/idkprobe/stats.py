@@ -1,4 +1,4 @@
-"""AUROC and bootstrap intervals. Adapted from tool-call-mri (same author, MIT).
+"""AUROC and bootstrap intervals. Adapted from llm-tool-call-activation-probe (same author, MIT).
 
 Questions here are drawn independently, so rows are resampled one by one. Every method is
 scored on the same resampled rows, which makes differences between methods paired.
